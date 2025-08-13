@@ -1,0 +1,36 @@
+
+--Listar todos Clientes que não tenham realizado uma compra;
+select cl.* 
+from customers cl
+where cl.customer_id not in (select customer_id from orders)
+
+
+--Listar os Produtos que não tenham sido comprados
+select pd.* 
+from products pd
+left join order_items it 
+on pd.product_id = it.product_id
+and it.product_id is null
+
+
+--Listar os Produtos sem Estoque;
+select pd.* 
+from products pd
+inner join stocks st
+on pd.product_id = st.product_id
+where st.quantity <= 0
+
+--Agrupar a quantidade de vendas que uma determinada Marca por Loja.
+select bd.brand_name, count(*) as qtd
+from orders od
+inner join brands bd
+on od.brand_id = bd.brand_id
+group by bd.brand_name
+
+
+--Listar os Funcionarios que não estejam relacionados a um Pedido.
+select st.*
+from staffs st
+left join orders od
+on st.staff_id = od.staff_id
+where od.staff_id is null
